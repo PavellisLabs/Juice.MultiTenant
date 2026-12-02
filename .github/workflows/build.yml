@@ -3,7 +3,7 @@ name: Build
 # Build and test on every working branch. On a release/* branch, once build and test pass, publish test packages of
 # each side the push changed:
 #   Juice.MultiTenant.*, Juice.Extensions.MultiTenant.AspNetCore
-#                        → <VersionPrefix>-alpha.<run> on GitHub Packages (nuget.pkg.github.com/creatorflow-io)
+#                        → <VersionPrefix>-alpha.<run> on GitHub Packages (nuget.pkg.github.com/PavellisLabs)
 #                          (VersionPrefix in Directory.Build.props)
 #   @juice-js/tenants, @juice-js/dict-builder
 #                        → <version>-alpha.<run> on npmjs, dist-tag "alpha" (npm i @juice-js/tenants@alpha)
@@ -51,7 +51,7 @@ jobs:
   # Juice.MultiTenant.* and the tests (the tests that need a database, Redis or a gRPC host skip themselves on CI).
   # SDK 10 builds every target framework, net6.0 included; the tests run on net8.0, net9.0 and net10.0.
   dotnet:
-    uses: creatorflow-io/shared-workflows/.github/workflows/shared-build.yml@net8
+    uses: PavellisLabs/shared-workflows/.github/workflows/shared-build.yml@net8
     with:
        Stage: alpha
        Target: |
@@ -88,7 +88,7 @@ jobs:
   alpha-nuget:
     needs: [ changes, dotnet, console ]
     if: startsWith(github.ref, 'refs/heads/release/') && needs.changes.outputs.nuget == 'true'
-    uses: creatorflow-io/shared-workflows/.github/workflows/shared-pack.yml@net8
+    uses: PavellisLabs/shared-workflows/.github/workflows/shared-pack.yml@net8
     with:
        Stage: alpha
        Target: |
