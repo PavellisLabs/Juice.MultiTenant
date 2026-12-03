@@ -10,6 +10,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
         <PackageReference Include="Grpc.AspNetCore.Server" Version="$(GrpcVersion)" />
     </ItemGroup>
 
